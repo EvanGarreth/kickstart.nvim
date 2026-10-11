@@ -13,7 +13,7 @@ if &shortmess =~ 'A'
 else
   set shortmess=aoO
 endif
-badd +162 ~/.config/jj-nvim/init.lua
+badd +847 ~/.config/jj-nvim/init.lua
 badd +1 ~/.config/jj-nvim/lua/custom/plugins/snacks.indent.lua
 badd +7 ~/.config/jj-nvim/lua/custom/plugins/roslyn.lua
 badd +1 ~/.config/jj-nvim/lua/custom/plugins/init.lua
@@ -27,12 +27,13 @@ badd +18 ~/.config/jj-nvim/lua/custom/plugins/colorizer.lua
 badd +3 ~/.config/jj-nvim/lua/kickstart/plugins/autopairs.lua
 badd +1 ~/.config/jj-nvim/lua/kickstart/plugins/lint.lua
 badd +19 ~/.config/jj-nvim/lua/kickstart/plugins/debug.lua
-badd +2 ~/.config/jj-nvim/lua/custom/plugins/copilot-chat.lua
+badd +17 ~/.config/jj-nvim/lua/custom/plugins/copilot-chat.lua
+badd +19 health://
 argglobal
 %argdel
-edit ~/.config/jj-nvim/lua/custom/plugins/copilot-chat.lua
+edit ~/.config/jj-nvim/init.lua
 argglobal
-balt ~/.config/jj-nvim/init.lua
+balt ~/.config/jj-nvim/lua/custom/plugins/init.lua
 setlocal foldmethod=expr
 setlocal foldexpr=nvim_treesitter#foldexpr()
 setlocal foldmarker={{{,}}}
@@ -41,17 +42,12 @@ setlocal foldlevel=0
 setlocal foldminlines=1
 setlocal foldnestmax=20
 setlocal nofoldenable
-let s:l = 17 - ((10 * winheight(0) + 29) / 58)
+let s:l = 847 - ((58 * winheight(0) + 59) / 119)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 17
-let s:c = 6 - ((0 * winwidth(0) + 112) / 224)
-if s:c > 0
-  exe 'normal! ' . s:c . '|zs' . 6 . '|'
-else
-  normal! 06|
-endif
+keepjumps 847
+normal! 029|
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'
   silent exe 'bwipe ' . s:wipebuf
