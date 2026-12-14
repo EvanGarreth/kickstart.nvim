@@ -1,6 +1,7 @@
 let SessionLoad = 1
 let s:so_save = &g:so | let s:siso_save = &g:siso | setg so=0 siso=0 | setl so=-1 siso=-1
 let v:this_session=expand("<sfile>:p")
+doautoall SessionLoadPre
 silent only
 silent tabonly
 cd ~/.config/jj-nvim
@@ -8,12 +9,8 @@ if expand('%') == '' && !&modified && line('$') <= 1 && getline(1) == ''
   let s:wipebuf = bufnr('%')
 endif
 let s:shortmess_save = &shortmess
-if &shortmess =~ 'A'
-  set shortmess=aoOA
-else
-  set shortmess=aoO
-endif
-badd +847 ~/.config/jj-nvim/init.lua
+set shortmess+=aoO
+badd +769 ~/.config/jj-nvim/init.lua
 badd +1 ~/.config/jj-nvim/lua/custom/plugins/snacks.indent.lua
 badd +7 ~/.config/jj-nvim/lua/custom/plugins/roslyn.lua
 badd +1 ~/.config/jj-nvim/lua/custom/plugins/init.lua
@@ -42,12 +39,12 @@ setlocal foldlevel=0
 setlocal foldminlines=1
 setlocal foldnestmax=20
 setlocal nofoldenable
-let s:l = 847 - ((58 * winheight(0) + 59) / 119)
+let s:l = 769 - ((44 * winheight(0) + 27) / 55)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 847
-normal! 029|
+keepjumps 769
+normal! 09|
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'
   silent exe 'bwipe ' . s:wipebuf
